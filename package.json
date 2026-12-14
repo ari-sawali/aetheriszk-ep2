@@ -1,0 +1,10 @@
+{
+  "name": "aetheriszk-ep2-one-second-ahead",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.42 preview",
+    "check": "npx --yes hyperframes@0.10.42 check",
+    "render": "npx --yes hyperframes@0.10.42 render -o final.mp4 --fps 30"
+  }
+}

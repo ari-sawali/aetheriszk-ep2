@@ -1,0 +1,34 @@
+name: Render HyperFrames Episode 2
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -1
+          node -v
+      - name: HyperFrames doctor + check
+        run: |
+          npx --yes hyperframes@0.10.42 telemetry disable || true
+          npx --yes hyperframes@0.10.42 doctor || true
+          npx --yes hyperframes@0.10.42 check || true
+      - name: Render final MP4 (HyperFrames, workers 2)
+        run: npx --yes hyperframes@0.10.42 render -o final.mp4 --fps 30 --workers 2 --quality delivery
+      - name: Probe
+        run: |
+          ls -lh final.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aetheriszk-ep2-final
+          path: final.mp4
+          retention-days: 14
