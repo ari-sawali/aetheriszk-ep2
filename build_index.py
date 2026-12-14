@@ -4,10 +4,10 @@ TL=json.load(open(os.path.join(BASE,"timeline.json")))
 SEGS,TOTAL,GAP=TL["segments"],TL["total"],TL["gap"]
 bounds=[0.0]+[s["start"]-GAP/2 for s in SEGS[1:]]+[TOTAL]
 # counter beats: (seg_index, offset, duration, label)
-beats=[(0,0.0,5.0,"LAG -1.0s"),(4,1.4,2.8,"LAG -1.5s"),(7,1.6,3.2,"LAG -2.0s"),(10,1.2,5.2,"LAG -2.0s")]
-rule_seg=5
-end_start=SEGS[10]["end"]+0.3
-follow_start=SEGS[11]["start"]
+beats=[(0,0.0,4.5,"LAG -1.0s"),(3,0.6,3.2,"LAG -1.5s"),(10,0.8,3.4,"LAG -2.0s"),(11,1.0,5.2,"LAG -2.0s")]
+rule_seg=6
+end_start=SEGS[11]["end"]+0.3
+follow_start=SEGS[12]["start"]
 
 css="""*{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"DejaVu Sans",Arial,sans-serif}
@@ -23,7 +23,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 #rulecard{left:80px;right:80px;top:1240px;z-index:62;background:rgba(0,0,0,.82);border:4px solid #ff2a2a;padding:52px 44px;text-align:center;opacity:0}
 #rulecard .r1{color:#ff2a2a;font-size:56px;font-weight:800;letter-spacing:.34em;margin-bottom:22px}
 #rulecard .r2{color:#fff;font-size:68px;font-weight:800;line-height:1.25}
-#myturn{left:0;right:0;top:1180px;font-size:104px;z-index:62;text-align:center;color:#ff2a2a;font-weight:800;letter-spacing:.10em;text-shadow:0 0 26px rgba(255,0,0,.55),4px 4px 0 #000;opacity:0}
+#myturn{left:0;right:0;top:1180px;z-index:62;text-align:center;color:#ff2a2a;font-size:150px;font-weight:800;letter-spacing:.14em;text-shadow:0 0 26px rgba(255,0,0,.55),4px 4px 0 #000;opacity:0;transform:scaleX(-1)}
 #endcard{inset:0;z-index:63;background:rgba(0,0,0,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center}
 #endcard .ep{color:#ff2a2a;font-size:52px;font-weight:800;letter-spacing:.42em;margin-bottom:34px}
 #endtitle{color:#fff;font-size:104px;font-weight:800;line-height:1.12;text-shadow:0 6px 30px #000}
@@ -63,9 +63,9 @@ for i,s in enumerate(SEGS):
     out.append(f'<div id="sub{i}" class="clip sub" data-start="{s["start"]:.3f}" data-duration="{s["dur"]+0.35:.3f}" data-track-index="3">{" ".join(spans)}</div>')
 rs=SEGS[rule_seg]
 out.append(f'<div id="rulecard" class="clip" data-start="{rs["start"]+0.4:.3f}" data-duration="{rs["dur"]+0.5:.3f}" data-track-index="5"><div class="r1">RULE 3</div><div class="r2">Never follow a movement you did not start.</div></div>')
-mt=SEGS[9]
-out.append(f'<div id="myturn" class="clip" data-start="{mt["start"]+2.0:.3f}" data-duration="{mt["dur"]+1.2:.3f}" data-track-index="5">KNOCK. KNOCK. KNOCK.</div>')
-out.append(f'<div id="hook" class="clip" data-start="0" data-duration="2.600" data-track-index="6"><div class="h1">HE MOVED<br/><span>FIRST</span></div></div>')
+mt=SEGS[10]
+out.append(f'<div id="myturn" class="clip" data-start="{mt["start"]+2.3:.3f}" data-duration="{mt["dur"]+1.2:.3f}" data-track-index="5">MINUS TWO</div>')
+out.append(f'<div id="hook" class="clip" data-start="0" data-duration="2.600" data-track-index="6"><div class="h1">HE MOVES<br/><span>BEFORE ME</span></div></div>')
 out.append(f'<div id="endcard" class="clip" data-start="{end_start:.3f}" data-duration="{TOTAL-end_start:.3f}" data-track-index="6"><div class="ep">EPISODE 3</div><div id="endtitle">THE COVERED<br/>MIRROR</div><div class="follow" id="followcta">FOLLOW FOR EPISODE 3</div><div class="daily" id="dailyline">AETHERISZK — NEW EPISODE EVERY DAY</div></div>')
 out.append(f'<audio id="mix" src="mix.wav" data-start="0" data-duration="{TOTAL:.3f}" data-track-index="7" data-volume="1"></audio>')
 out.append('</div><script>')
@@ -87,14 +87,14 @@ while t<TOTAL:
     out.append(f'tl.set("#grain",{{x:{rng.randint(-11,11)},y:{rng.randint(-9,9)}}},{t:.2f});'); t+=0.5
 out.append(f'tl.fromTo("#rulecard",{{opacity:0,scale:0.92}},{{opacity:1,scale:1,duration:0.4,ease:"power3.out"}},{rs["start"]+0.4:.3f});')
 out.append(f'tl.to("#rulecard",{{opacity:0,duration:0.35,ease:"power2.in"}},{rs["end"]+0.55:.3f});')
-out.append(f'tl.fromTo("#myturn",{{opacity:0}},{{opacity:0.92,duration:0.5,ease:"power2.out"}},{mt["start"]+2.0:.3f});')
+out.append(f'tl.fromTo("#myturn",{{opacity:0}},{{opacity:0.92,duration:0.5,ease:"power2.out"}},{mt["start"]+2.3:.3f});')
 out.append(f'tl.to("#myturn",{{opacity:0,duration:0.4,ease:"power2.in"}},{mt["end"]+1.1:.3f});')
 out.append(f'tl.fromTo("#endcard",{{opacity:0}},{{opacity:1,duration:0.7,ease:"power2.out"}},{end_start:.3f});')
 out.append(f'tl.fromTo("#endtitle",{{scale:0.94}},{{scale:1.02,duration:3.4,ease:"power2.out"}},{end_start:.3f});')
-dip_t=SEGS[9]["start"]+1.9
+dip_t=SEGS[10]["start"]+2.2
 out.append(f'tl.fromTo("#dip",{{opacity:0}},{{opacity:0.85,duration:0.22,ease:"power2.in"}},{dip_t:.3f});')
 out.append(f'tl.to("#dip",{{opacity:0,duration:0.5,ease:"power2.out"}},{dip_t+0.28:.3f});')
-flash_t=SEGS[10]["start"]+1.2
+flash_t=SEGS[11]["start"]+1.2
 out.append(f'tl.fromTo("#flash",{{opacity:0}},{{opacity:0.55,duration:0.08}},{flash_t:.3f});')
 out.append(f'tl.to("#flash",{{opacity:0,duration:0.45,ease:"power2.out"}},{flash_t+0.08:.3f});')
 out.append('tl.fromTo("#hook",{opacity:0,y:44,scale:0.96},{opacity:1,y:0,scale:1,duration:0.38,ease:"power3.out"},0.05);')

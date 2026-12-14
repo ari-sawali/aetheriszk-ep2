@@ -1,4 +1,8 @@
-mix_raw.wav
 scenes/
-__pycache__/
+vo_raw/
+vo_text/
+mix_raw.wav
+artifact/
+artifact2/
 final.mp4
+node_modules/

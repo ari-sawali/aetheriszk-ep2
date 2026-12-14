@@ -6,18 +6,19 @@ SR = 44100
 LEAD, GAP, END = 0.5, 0.7, 4.0
 
 SEGS = [
-    ("01", "scene-01", "He moved first this morning. I woke up, and my hand was already reaching."),
-    ("02", "scene-02", "So I kept my promise. Today, I follow him."),
-    ("03", "scene-03", "In the kitchen, he poured the coffee. I just held the cup."),
-    ("04", "scene-04", "At the door, he picked the left shoe. I never start with the left."),
-    ("05", "scene-05", "Every window on the street showed him half a step ahead."),
-    ("06", "scene-06", "Rule three. Never follow a movement you did not start."),
-    ("07", "scene-07", "I broke it anyway. I wanted to see where he was going."),
-    ("08", "scene-08", "He turned down an alley I do not remember. Behind me, the street was gone."),
-    ("09", "scene-09", "At the end stood a door. My door. But the number was wrong."),
-    ("10", "scene-10", "He knocked twice. Something inside knocked back three times."),
-    ("11", "scene-11", "The counter says minus two. Tomorrow, I cover every mirror."),
-    ("12", "scene-11", "Follow, if you want to see what knocks next."),
+    ("01", "scene-01", "My reflection moves one second before I do. Today, I tried to beat him."),
+    ("02", "scene-02", "I jumped. He was already in the air. I turned. He was already facing me."),
+    ("03", "scene-03", "I covered the mirror, counted to three, tore the cloth away. He was waiting. Smiling."),
+    ("04", "scene-04", "By noon, it was not one second anymore."),
+    ("05", "scene-05", "He reached for my phone before it rang. Then he waved at my mother."),
+    ("06", "scene-06", "I had not decided to answer. My hand was already moving."),
+    ("07", "scene-07", "Rule three. Never follow a movement you did not start."),
+    ("08", "scene-07", "But my feet were already in the hallway. I never chose to walk."),
+    ("09", "scene-08", "He led me down the stairs, to a floor I have never visited."),
+    ("10", "scene-09", "Every door was closed. Except one. My number was on it."),
+    ("11", "scene-10", "Inside, the mirror was already uncovered. He held up two fingers."),
+    ("12", "scene-10", "The counter says minus two. Tomorrow, he chooses where we go."),
+    ("13", "scene-10", "Follow, if you want to see what he does next."),
 ]
 
 def dur(p):
@@ -61,24 +62,18 @@ def add(at, sig, gain=1.0):
     s = int(at*SR); e = min(N, s+len(sig)); mix[s:e] += sig[:e-s]*gain
 
 rng = np.random.default_rng(11)
-# tick clicks at counter beats: seg1 (-1.0), seg5 (-1.5), seg8 (-2.0), seg11 (minus two)
-for at in [timeline[0]["start"]+0.1, timeline[4]["start"]+1.4, timeline[7]["start"]+1.6,
-           timeline[10]["start"]+1.4]:
+# tick clicks at counter beats: seg1, seg4 leading, seg6 one second, seg12 minus one
+for at in [timeline[0]["start"]+0.1, timeline[3]["start"]+1.8, timeline[5]["start"]+1.6,
+           timeline[11]["start"]+1.4]:
     n = int(0.03*SR); click = rng.standard_normal(n)*np.exp(-np.arange(n)/(0.004*SR))
     add(at, click, 0.10)
-# door knocks seg10: two knocks, then three answering knocks (deeper)
-def knock(at, gain, f0):
-    n = int(0.28*SR); t = np.arange(n)/SR
-    th = np.sin(2*np.pi*(f0+60*np.exp(-t*30))*t)*np.exp(-t*18)
-    th += 0.5*rng.standard_normal(n)*np.exp(-t*60)
-    add(at, th, gain)
-k0 = timeline[9]["start"]+0.5
-knock(k0, 0.42, 95); knock(k0+0.45, 0.42, 95)
-k1 = timeline[9]["start"]+2.0
-knock(k1, 0.5, 62); knock(k1+0.42, 0.5, 62); knock(k1+0.84, 0.55, 58)
-# heartbeat alley/door segments
-for at in [timeline[7]["start"]+1.0, timeline[7]["start"]+2.0, timeline[8]["start"]+0.8,
-           timeline[8]["start"]+1.8, timeline[10]["start"]+0.6, timeline[10]["start"]+1.6]:
+# glass crack at seg 11 (MY TURN)
+n = int(0.5*SR); crack = rng.standard_normal(n)*np.exp(-np.arange(n)/(0.08*SR))
+crack = np.diff(np.concatenate([[0], crack]))
+add(timeline[10]["start"]+2.6, crack, 0.35)
+# heartbeat last segments
+for at in [timeline[9]["start"]+1.0, timeline[9]["start"]+2.0, timeline[10]["start"]+0.8,
+           timeline[10]["start"]+1.8, timeline[11]["start"]+0.6, timeline[11]["start"]+1.6]:
     n = int(0.22*SR); th = np.sin(2*np.pi*52*np.arange(n)/SR)*np.exp(-np.arange(n)/(0.06*SR))
     add(at, th, 0.30)
 
