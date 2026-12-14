@@ -1,4 +1,5 @@
-AETHERISZK — EPISODE 2: ONE SECOND AHEAD (original, 1 minute)
+AETHERISZK — EPISODE 2: ONE SECOND AHEAD (original, 2 minutes)
+Standing episode length from Ep2 onward: 2 minutes (Arri, 2026-12-14).
 Premise: My reflection moves one second before I do. Today I tried to beat him. By noon it was two seconds.
 Rule 3: Never follow a movement you did not start.
 Teaser: EPISODE 3 — THE COVERED MIRROR
@@ -7,20 +8,32 @@ Follow ending (visual, end card): FOLLOW FOR EPISODE 3 / AETHERISZK — NEW EPIS
 Follow ending (spoken): Follow, if you want to see what he does next.
 Caption question: If your reflection already knew what you would do tomorrow, would you still do it?
 
-SCRIPT (ElevenLabs Brian, English):
+SCRIPT (ElevenLabs Brian, English, 25 segments, 316 words):
 1. My reflection moves one second before I do. Today, I tried to beat him.
 2. I jumped. He was already in the air. I turned. He was already facing me.
-3. I covered the mirror, counted to three, tore the cloth away. He was waiting. Smiling.
-4. By noon, it was not one second anymore.
-5. He reached for my phone before it rang. Then he waved at my mother.
-6. I had not decided to answer. My hand was already moving.
-7. Rule three. Never follow a movement you did not start.
-8. But my feet were already in the hallway. I never chose to walk.
-9. He led me down the stairs, to a floor I have never visited.
-10. Every door was closed. Except one. My number was on it.
-11. Inside, the mirror was already uncovered. He held up two fingers.
-12. The counter says minus two. Tomorrow, he chooses where we go.
-13. Follow, if you want to see what he does next.
+3. I clapped. His hands met before mine. I laughed. He was already done.
+4. I covered the mirror, counted to three, tore the cloth away. He was waiting. Smiling.
+5. I closed my eyes and counted to ten. He was counting on his fingers. Nine. Eight.
+6. By noon, it was not one second anymore.
+7. In a shop window, a stranger's reflection lagged normally. Mine tapped the glass from inside.
+8. Everyone else gets three seconds of warning. I get none.
+9. He reached for my phone before it rang. Then he waved at my mother.
+10. My mother smiled at him, not at me. She said, you look happier today.
+11. I had not decided to answer. My hand was already moving.
+12. Rule three. Never follow a movement you did not start.
+13. I sat on my hands like a child. My legs stood up anyway.
+14. But my feet were already in the hallway. I never chose to walk.
+15. I tried to turn back. He kept walking, and the hallway pulled me after him.
+16. He led me down the stairs, to a floor I have never visited.
+17. My building has four floors. I counted six landings.
+18. Every door was closed. Except one. My number was on it.
+19. I knocked on a door I recognized. Nobody answered. He knocked back, from inside.
+20. Inside, I heard my own voice reading the rules. Rule one. Rule two.
+21. Inside, the mirror was already uncovered. He held up two fingers.
+22. He smiled like he was proud of me. Like I had learned to follow.
+23. The counter says minus two. Tomorrow, he chooses where we go.
+24. Tonight, I cover every mirror I own. Tomorrow, I learn if that stops him.
+25. Follow, if you want to see what he does next.
 
 CAPTION DRAFT (for posting, Arri approves timing):
 He moves before me now.

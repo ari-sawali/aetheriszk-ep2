@@ -4,10 +4,10 @@ TL=json.load(open(os.path.join(BASE,"timeline.json")))
 SEGS,TOTAL,GAP=TL["segments"],TL["total"],TL["gap"]
 bounds=[0.0]+[s["start"]-GAP/2 for s in SEGS[1:]]+[TOTAL]
 # counter beats: (seg_index, offset, duration, label)
-beats=[(0,0.0,4.5,"LAG -1.0s"),(3,0.6,3.2,"LAG -1.5s"),(10,0.8,3.4,"LAG -2.0s"),(11,1.0,5.2,"LAG -2.0s")]
-rule_seg=6
-end_start=SEGS[11]["end"]+0.3
-follow_start=SEGS[12]["start"]
+beats=[(0,0.0,4.5,"LAG -1.0s"),(5,0.6,3.2,"LAG -1.5s"),(20,0.8,3.4,"LAG -2.0s"),(22,1.0,5.2,"LAG -2.0s")]
+rule_seg=11
+end_start=SEGS[23]["end"]+0.3
+follow_start=SEGS[24]["start"]
 
 css="""*{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"DejaVu Sans",Arial,sans-serif}
@@ -63,7 +63,7 @@ for i,s in enumerate(SEGS):
     out.append(f'<div id="sub{i}" class="clip sub" data-start="{s["start"]:.3f}" data-duration="{s["dur"]+0.35:.3f}" data-track-index="3">{" ".join(spans)}</div>')
 rs=SEGS[rule_seg]
 out.append(f'<div id="rulecard" class="clip" data-start="{rs["start"]+0.4:.3f}" data-duration="{rs["dur"]+0.5:.3f}" data-track-index="5"><div class="r1">RULE 3</div><div class="r2">Never follow a movement you did not start.</div></div>')
-mt=SEGS[10]
+mt=SEGS[20]
 out.append(f'<div id="myturn" class="clip" data-start="{mt["start"]+2.3:.3f}" data-duration="{mt["dur"]+1.2:.3f}" data-track-index="5">MINUS TWO</div>')
 out.append(f'<div id="hook" class="clip" data-start="0" data-duration="2.600" data-track-index="6"><div class="h1">HE MOVES<br/><span>BEFORE ME</span></div></div>')
 out.append(f'<div id="endcard" class="clip" data-start="{end_start:.3f}" data-duration="{TOTAL-end_start:.3f}" data-track-index="6"><div class="ep">EPISODE 3</div><div id="endtitle">THE COVERED<br/>MIRROR</div><div class="follow" id="followcta">FOLLOW FOR EPISODE 3</div><div class="daily" id="dailyline">AETHERISZK — NEW EPISODE EVERY DAY</div></div>')
@@ -91,10 +91,10 @@ out.append(f'tl.fromTo("#myturn",{{opacity:0}},{{opacity:0.92,duration:0.5,ease:
 out.append(f'tl.to("#myturn",{{opacity:0,duration:0.4,ease:"power2.in"}},{mt["end"]+1.1:.3f});')
 out.append(f'tl.fromTo("#endcard",{{opacity:0}},{{opacity:1,duration:0.7,ease:"power2.out"}},{end_start:.3f});')
 out.append(f'tl.fromTo("#endtitle",{{scale:0.94}},{{scale:1.02,duration:3.4,ease:"power2.out"}},{end_start:.3f});')
-dip_t=SEGS[10]["start"]+2.2
+dip_t=SEGS[20]["start"]+2.2
 out.append(f'tl.fromTo("#dip",{{opacity:0}},{{opacity:0.85,duration:0.22,ease:"power2.in"}},{dip_t:.3f});')
 out.append(f'tl.to("#dip",{{opacity:0,duration:0.5,ease:"power2.out"}},{dip_t+0.28:.3f});')
-flash_t=SEGS[11]["start"]+1.2
+flash_t=SEGS[22]["start"]+1.2
 out.append(f'tl.fromTo("#flash",{{opacity:0}},{{opacity:0.55,duration:0.08}},{flash_t:.3f});')
 out.append(f'tl.to("#flash",{{opacity:0,duration:0.45,ease:"power2.out"}},{flash_t+0.08:.3f});')
 out.append('tl.fromTo("#hook",{opacity:0,y:44,scale:0.96},{opacity:1,y:0,scale:1,duration:0.38,ease:"power3.out"},0.05);')

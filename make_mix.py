@@ -3,22 +3,34 @@ import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
-LEAD, GAP, END = 0.5, 0.7, 4.0
+LEAD, GAP, END = 0.5, 0.5, 4.0
 
 SEGS = [
     ("01", "scene-01", "My reflection moves one second before I do. Today, I tried to beat him."),
     ("02", "scene-02", "I jumped. He was already in the air. I turned. He was already facing me."),
-    ("03", "scene-03", "I covered the mirror, counted to three, tore the cloth away. He was waiting. Smiling."),
-    ("04", "scene-04", "By noon, it was not one second anymore."),
-    ("05", "scene-05", "He reached for my phone before it rang. Then he waved at my mother."),
-    ("06", "scene-06", "I had not decided to answer. My hand was already moving."),
-    ("07", "scene-07", "Rule three. Never follow a movement you did not start."),
-    ("08", "scene-07", "But my feet were already in the hallway. I never chose to walk."),
-    ("09", "scene-08", "He led me down the stairs, to a floor I have never visited."),
-    ("10", "scene-09", "Every door was closed. Except one. My number was on it."),
-    ("11", "scene-10", "Inside, the mirror was already uncovered. He held up two fingers."),
-    ("12", "scene-10", "The counter says minus two. Tomorrow, he chooses where we go."),
-    ("13", "scene-10", "Follow, if you want to see what he does next."),
+    ("03", "scene-11", "I clapped. His hands met before mine. I laughed. He was already done."),
+    ("04", "scene-03", "I covered the mirror, counted to three, tore the cloth away. He was waiting. Smiling."),
+    ("05", "scene-12", "I closed my eyes and counted to ten. He was counting on his fingers. Nine. Eight."),
+    ("06", "scene-04", "By noon, it was not one second anymore."),
+    ("07", "scene-13", "In a shop window, a stranger's reflection lagged normally. Mine tapped the glass from inside."),
+    ("08", "scene-13", "Everyone else gets three seconds of warning. I get none."),
+    ("09", "scene-05", "He reached for my phone before it rang. Then he waved at my mother."),
+    ("10", "scene-14", "My mother smiled at him, not at me. She said, you look happier today."),
+    ("11", "scene-06", "I had not decided to answer. My hand was already moving."),
+    ("12", "scene-07", "Rule three. Never follow a movement you did not start."),
+    ("13", "scene-15", "I sat on my hands like a child. My legs stood up anyway."),
+    ("14", "scene-07", "But my feet were already in the hallway. I never chose to walk."),
+    ("15", "scene-16", "I tried to turn back. He kept walking, and the hallway pulled me after him."),
+    ("16", "scene-08", "He led me down the stairs, to a floor I have never visited."),
+    ("17", "scene-08", "My building has four floors. I counted six landings."),
+    ("18", "scene-09", "I knocked on a door I recognized. Nobody answered. He knocked back, from inside."),
+    ("19", "scene-09", "Every door was closed. Except one. My number was on it."),
+    ("20", "scene-17", "Inside, I heard my own voice reading the rules. Rule one. Rule two."),
+    ("21", "scene-10", "Inside, the mirror was already uncovered. He held up two fingers."),
+    ("22", "scene-10", "He smiled like he was proud of me. Like I had learned to follow."),
+    ("23", "scene-10", "The counter says minus two. Tomorrow, he chooses where we go."),
+    ("24", "scene-03", "Tonight, I cover every mirror I own. Tomorrow, I learn if that stops him."),
+    ("25", "scene-10", "Follow, if you want to see what he does next."),
 ]
 
 def dur(p):
@@ -26,7 +38,7 @@ def dur(p):
 
 timeline, t = [], LEAD
 for vo, img, text in SEGS:
-    d = dur(os.path.join(BASE, "vo_raw", vo + ".mp3"))
+    d = dur(os.path.join(BASE, "vo_final", vo + ".mp3"))
     timeline.append({"vo": vo, "img": img, "text": text, "start": round(t,3), "dur": round(d,3), "end": round(t+d,3)})
     t += d + GAP
 total = t - GAP + END
@@ -37,7 +49,7 @@ json.dump({"lead":LEAD,"gap":GAP,"end":END,"total":round(total,3),"segments":tim
 N = int(total*SR)
 vo_track = np.zeros(N, dtype=np.float64)
 for seg in timeline:
-    raw = subprocess.check_output(["ffmpeg","-v","error","-i",os.path.join(BASE,"vo_raw",seg["vo"]+".mp3"),
+    raw = subprocess.check_output(["ffmpeg","-v","error","-i",os.path.join(BASE,"vo_final",seg["vo"]+".mp3"),
                                    "-ac","1","-ar",str(SR),"-f","f32le","-"])
     a = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
     rms = np.sqrt(np.mean(a**2)) or 1
@@ -63,17 +75,17 @@ def add(at, sig, gain=1.0):
 
 rng = np.random.default_rng(11)
 # tick clicks at counter beats: seg1, seg4 leading, seg6 one second, seg12 minus one
-for at in [timeline[0]["start"]+0.1, timeline[3]["start"]+1.8, timeline[5]["start"]+1.6,
-           timeline[11]["start"]+1.4]:
+for at in [timeline[0]["start"]+0.1, timeline[5]["start"]+0.8, timeline[20]["start"]+1.6,
+           timeline[22]["start"]+1.4]:
     n = int(0.03*SR); click = rng.standard_normal(n)*np.exp(-np.arange(n)/(0.004*SR))
     add(at, click, 0.10)
 # glass crack at seg 11 (MY TURN)
 n = int(0.5*SR); crack = rng.standard_normal(n)*np.exp(-np.arange(n)/(0.08*SR))
 crack = np.diff(np.concatenate([[0], crack]))
-add(timeline[10]["start"]+2.6, crack, 0.35)
+add(timeline[20]["start"]+2.4, crack, 0.35)
 # heartbeat last segments
-for at in [timeline[9]["start"]+1.0, timeline[9]["start"]+2.0, timeline[10]["start"]+0.8,
-           timeline[10]["start"]+1.8, timeline[11]["start"]+0.6, timeline[11]["start"]+1.6]:
+for at in [timeline[19]["start"]+1.0, timeline[19]["start"]+2.0, timeline[20]["start"]+0.8,
+           timeline[20]["start"]+1.8, timeline[22]["start"]+0.6, timeline[22]["start"]+1.6]:
     n = int(0.22*SR); th = np.sin(2*np.pi*52*np.arange(n)/SR)*np.exp(-np.arange(n)/(0.06*SR))
     add(at, th, 0.30)
 

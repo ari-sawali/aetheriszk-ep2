@@ -1,8 +1,8 @@
 {
  "lead": 0.5,
- "gap": 0.7,
+ "gap": 0.5,
  "end": 4.0,
- "total": 58.458,
+ "total": 113.141,
  "segments": [
   {
    "vo": "01",
@@ -16,97 +16,193 @@
    "vo": "02",
    "img": "scene-02",
    "text": "I jumped. He was already in the air. I turned. He was already facing me.",
-   "start": 5.565,
+   "start": 5.365,
    "dur": 4.505,
-   "end": 10.07
+   "end": 9.87
   },
   {
    "vo": "03",
-   "img": "scene-03",
-   "text": "I covered the mirror, counted to three, tore the cloth away. He was waiting. Smiling.",
-   "start": 10.77,
-   "dur": 4.69,
-   "end": 15.46
+   "img": "scene-11",
+   "text": "I clapped. His hands met before mine. I laughed. He was already done.",
+   "start": 10.37,
+   "dur": 4.18,
+   "end": 14.55
   },
   {
    "vo": "04",
-   "img": "scene-04",
-   "text": "By noon, it was not one second anymore.",
-   "start": 16.16,
-   "dur": 2.183,
-   "end": 18.343
+   "img": "scene-03",
+   "text": "I covered the mirror, counted to three, tore the cloth away. He was waiting. Smiling.",
+   "start": 15.05,
+   "dur": 4.69,
+   "end": 19.74
   },
   {
    "vo": "05",
-   "img": "scene-05",
-   "text": "He reached for my phone before it rang. Then he waved at my mother.",
-   "start": 19.043,
-   "dur": 3.669,
-   "end": 22.712
+   "img": "scene-12",
+   "text": "I closed my eyes and counted to ten. He was counting on his fingers. Nine. Eight.",
+   "start": 20.24,
+   "dur": 5.341,
+   "end": 25.581
   },
   {
    "vo": "06",
-   "img": "scene-06",
-   "text": "I had not decided to answer. My hand was already moving.",
-   "start": 23.412,
-   "dur": 3.39,
-   "end": 26.802
+   "img": "scene-04",
+   "text": "By noon, it was not one second anymore.",
+   "start": 26.081,
+   "dur": 2.183,
+   "end": 28.263
   },
   {
    "vo": "07",
-   "img": "scene-07",
-   "text": "Rule three. Never follow a movement you did not start.",
-   "start": 27.502,
-   "dur": 3.111,
-   "end": 30.613
+   "img": "scene-13",
+   "text": "In a shop window, a stranger's reflection lagged normally. Mine tapped the glass from inside.",
+   "start": 28.763,
+   "dur": 5.898,
+   "end": 34.661
   },
   {
    "vo": "08",
-   "img": "scene-07",
-   "text": "But my feet were already in the hallway. I never chose to walk.",
-   "start": 31.313,
-   "dur": 3.251,
-   "end": 34.564
+   "img": "scene-13",
+   "text": "Everyone else gets three seconds of warning. I get none.",
+   "start": 35.161,
+   "dur": 3.158,
+   "end": 38.319
   },
   {
    "vo": "09",
-   "img": "scene-08",
-   "text": "He led me down the stairs, to a floor I have never visited.",
-   "start": 35.264,
-   "dur": 3.065,
-   "end": 38.329
+   "img": "scene-05",
+   "text": "He reached for my phone before it rang. Then he waved at my mother.",
+   "start": 38.819,
+   "dur": 3.669,
+   "end": 42.488
   },
   {
    "vo": "10",
-   "img": "scene-09",
-   "text": "Every door was closed. Except one. My number was on it.",
-   "start": 39.029,
-   "dur": 3.483,
-   "end": 42.512
+   "img": "scene-14",
+   "text": "My mother smiled at him, not at me. She said, you look happier today.",
+   "start": 42.988,
+   "dur": 3.762,
+   "end": 46.749
   },
   {
    "vo": "11",
-   "img": "scene-10",
-   "text": "Inside, the mirror was already uncovered. He held up two fingers.",
-   "start": 43.212,
-   "dur": 3.994,
-   "end": 47.206
+   "img": "scene-06",
+   "text": "I had not decided to answer. My hand was already moving.",
+   "start": 47.249,
+   "dur": 3.39,
+   "end": 50.64
   },
   {
    "vo": "12",
-   "img": "scene-10",
-   "text": "The counter says minus two. Tomorrow, he chooses where we go.",
-   "start": 47.906,
-   "dur": 3.622,
-   "end": 51.528
+   "img": "scene-07",
+   "text": "Rule three. Never follow a movement you did not start.",
+   "start": 51.14,
+   "dur": 3.111,
+   "end": 54.251
   },
   {
    "vo": "13",
+   "img": "scene-15",
+   "text": "I sat on my hands like a child. My legs stood up anyway.",
+   "start": 54.751,
+   "dur": 3.483,
+   "end": 58.234
+  },
+  {
+   "vo": "14",
+   "img": "scene-07",
+   "text": "But my feet were already in the hallway. I never chose to walk.",
+   "start": 58.734,
+   "dur": 3.251,
+   "end": 61.985
+  },
+  {
+   "vo": "15",
+   "img": "scene-16",
+   "text": "I tried to turn back. He kept walking, and the hallway pulled me after him.",
+   "start": 62.485,
+   "dur": 4.365,
+   "end": 66.85
+  },
+  {
+   "vo": "16",
+   "img": "scene-08",
+   "text": "He led me down the stairs, to a floor I have never visited.",
+   "start": 67.35,
+   "dur": 3.065,
+   "end": 70.415
+  },
+  {
+   "vo": "17",
+   "img": "scene-08",
+   "text": "My building has four floors. I counted six landings.",
+   "start": 70.915,
+   "dur": 2.972,
+   "end": 73.887
+  },
+  {
+   "vo": "18",
+   "img": "scene-09",
+   "text": "I knocked on a door I recognized. Nobody answered. He knocked back, from inside.",
+   "start": 74.387,
+   "dur": 4.644,
+   "end": 79.031
+  },
+  {
+   "vo": "19",
+   "img": "scene-09",
+   "text": "Every door was closed. Except one. My number was on it.",
+   "start": 79.531,
+   "dur": 3.483,
+   "end": 83.014
+  },
+  {
+   "vo": "20",
+   "img": "scene-17",
+   "text": "Inside, I heard my own voice reading the rules. Rule one. Rule two.",
+   "start": 83.514,
+   "dur": 4.923,
+   "end": 88.437
+  },
+  {
+   "vo": "21",
+   "img": "scene-10",
+   "text": "Inside, the mirror was already uncovered. He held up two fingers.",
+   "start": 88.937,
+   "dur": 3.994,
+   "end": 92.931
+  },
+  {
+   "vo": "22",
+   "img": "scene-10",
+   "text": "He smiled like he was proud of me. Like I had learned to follow.",
+   "start": 93.431,
+   "dur": 3.855,
+   "end": 97.285
+  },
+  {
+   "vo": "23",
+   "img": "scene-10",
+   "text": "The counter says minus two. Tomorrow, he chooses where we go.",
+   "start": 97.785,
+   "dur": 3.622,
+   "end": 101.408
+  },
+  {
+   "vo": "24",
+   "img": "scene-03",
+   "text": "Tonight, I cover every mirror I own. Tomorrow, I learn if that stops him.",
+   "start": 101.908,
+   "dur": 4.505,
+   "end": 106.412
+  },
+  {
+   "vo": "25",
    "img": "scene-10",
    "text": "Follow, if you want to see what he does next.",
-   "start": 52.228,
+   "start": 106.912,
    "dur": 2.229,
-   "end": 54.458
+   "end": 109.141
   }
  ]
 }
